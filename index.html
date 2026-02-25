@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subreddit Data Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="main-container">
+        <h1>Subreddit Data Portal</h1>
+        <form id="search-form" novalidate>
+            <div class="input-row">
+                <span class="prefix">r/</span>
+                <input id="subreddit-input" type="text" autocomplete="off" required>
+                <button id="search-button" onclick="openUrl()" type="button" disabled>Get data</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        const subredditInput = document.getElementById('subreddit-input');
+        const searchButton = document.getElementById('search-button');
+
+        subredditInput.addEventListener('input', () => {
+            searchButton.disabled = subredditInput.value.trim().length === 0;
+        });
+
+        function openUrl() {
+            const sub = subredditInput.value.trim();
+            if (!sub) return;
+            window.open(`https://www.reddit.com/r/${sub}/about.json`);
+        }
+    </script>
+</body>
+</html>
